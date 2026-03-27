@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JalSetu — Smart Irrigation & Water Optimization for Farmers. Get soil analysis, weather data, and actionable irrigation advice in Hindi, Marathi & English.">
+  <meta name="theme-color" content="#22c55e">
+  <title>JalSetu — Smart Irrigation Advisor</title>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/screens.css">
+
+  <!-- Favicon: water drop emoji -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💧</text></svg>">
+</head>
+<body>
+
+  <div id="app">
+
+    <!-- ═══════════════════════════════════════════
+         SCREEN 1 — SPLASH / ONBOARDING
+         ═══════════════════════════════════════════ -->
+    <section id="splash-screen" class="screen">
+      <div class="splash-logo water-drop-logo">
+        <!-- Water Drop SVG -->
+        <svg class="drop" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="dropGrad" x1="30" y1="10" x2="90" y2="110" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#4ade80"/>
+              <stop offset="50%" stop-color="#22c55e"/>
+              <stop offset="100%" stop-color="#0ea5e9"/>
+            </linearGradient>
+            <radialGradient id="dropShine" cx="40%" cy="35%" r="50%">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.4)"/>
+              <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+            </radialGradient>
+          </defs>
+          <path d="M60 10 C60 10 20 55 20 75 C20 97 38 110 60 110 C82 110 100 97 100 75 C100 55 60 10 60 10Z" fill="url(#dropGrad)"/>
+          <path d="M60 10 C60 10 20 55 20 75 C20 97 38 110 60 110 C82 110 100 97 100 75 C100 55 60 10 60 10Z" fill="url(#dropShine)"/>
+          <!-- Leaf inside drop -->
+          <path d="M52 60 C52 48 60 40 72 40 C72 52 64 60 52 60Z" fill="rgba(255,255,255,0.5)" stroke="rgba(255,255,255,0.7)" stroke-width="1"/>
+          <line x1="52" y1="60" x2="66" y2="46" stroke="rgba(255,255,255,0.6)" stroke-width="0.8"/>
+        </svg>
+        <div class="ripple-ring"></div>
+        <div class="ripple-ring"></div>
+        <div class="ripple-ring"></div>
+      </div>
+
+      <h1 class="splash-brand text-shimmer">JalSetu</h1>
+
+      <div class="splash-tagline-container" id="tagline-container">
+        <span>Smart Water, Happy Farms</span>
+      </div>
+
+      <div class="splash-cta">
+        <button class="btn-primary btn-ripple" id="start-btn" onclick="navigateTo('language')">
+          <span data-i18n="getStarted">Get Started</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════
+         SCREEN 2 — LANGUAGE SELECTION
+         ═══════════════════════════════════════════ -->
+    <section id="language-screen" class="screen">
+      <div class="progress-stepper">
+        <div class="progress-step active"></div>
+        <div class="progress-step"></div>
+        <div class="progress-step"></div>
+        <div class="progress-step"></div>
+      </div>
+
+      <div class="screen-header">
+        <h2 class="screen-title" data-i18n="chooseLang">Choose Language</h2>
+        <p class="screen-subtitle" data-i18n="chooseLangSub">Select your preferred language</p>
+      </div>
+
+      <div class="language-grid stagger-children">
+        <div class="language-card selected" data-lang="en" onclick="selectLanguage('en')">
+          <div class="lang-flag">🇬🇧</div>
+          <div class="lang-info">
+            <div class="lang-name">English</div>
+            <div class="lang-greeting">Hello! Welcome to JalSetu</div>
+          </div>
+          <div class="check-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+        </div>
+
+        <div class="language-card" data-lang="hi" onclick="selectLanguage('hi')">
+          <div class="lang-flag">🇮🇳</div>
+          <div class="lang-info">
+            <div class="lang-name">हिन्दी</div>
+            <div class="lang-greeting">नमस्ते! जलसेतु में स्वागत है</div>
+          </div>
+          <div class="check-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+        </div>
+
+        <div class="language-card" data-lang="mr" onclick="selectLanguage('mr')">
+          <div class="lang-flag">🇮🇳</div>
+          <div class="lang-info">
+            <div class="lang-name">मराठी</div>
+            <div class="lang-greeting">नमस्कार! जलसेतूमध्ये स्वागत</div>
+          </div>
+          <div class="check-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="continue-btn-container">
+        <button class="btn-primary btn-ripple" style="width: 100%;" onclick="navigateTo('crop')">
+          <span data-i18n="continue">Continue</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════
+         SCREEN 3 — CROP SELECTION
+         ═══════════════════════════════════════════ -->
+    <section id="crop-screen" class="screen">
+      <div class="progress-stepper">
+        <div class="progress-step completed"></div>
+        <div class="progress-step active"></div>
+        <div class="progress-step"></div>
+        <div class="progress-step"></div>
+      </div>
+
+      <button class="back-btn" onclick="goBack()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        <span data-i18n="back">Back</span>
+      </button>
+
+      <div class="screen-header">
+        <h2 class="screen-title" data-i18n="chooseCrop">Select Your Crop</h2>
+        <p class="screen-subtitle" data-i18n="chooseCropSub">What are you growing this season?</p>
+      </div>
+
+      <div class="crop-grid stagger-children">
+        <div class="crop-card card-hover" data-crop="rice" onclick="selectCrop('rice')">
+          <div class="crop-check">✓</div>
+          <div class="crop-icon">🌾</div>
+          <div class="crop-name">Rice</div>
+          <div class="crop-water">💧💧💧 High water</div>
+        </div>
+
+        <div class="crop-card card-hover" data-crop="wheat" onclick="selectCrop('wheat')">
+          <div class="crop-check">✓</div>
+          <div class="crop-icon">🌿</div>
+          <div class="crop-name">Wheat</div>
+          <div class="crop-water">💧💧 Medium water</div>
+        </div>
+
+        <div class="crop-card card-hover" data-crop="sugarcane" onclick="selectCrop('sugarcane')">
+          <div class="crop-check">✓</div>
+          <div class="crop-icon">🎋</div>
+          <div class="crop-name">Sugarcane</div>
+          <div class="crop-water">💧💧💧 High water</div>
+        </div>
+
+        <div class="crop-card card-hover" data-crop="cotton" onclick="selectCrop('cotton')">
+          <div class="crop-check">✓</div>
+          <div class="crop-icon">☁️</div>
+          <div class="crop-name">Cotton</div>
+          <div class="crop-water">💧💧 Medium water</div>
+        </div>
+
+        <div class="crop-card card-hover" data-crop="millet" onclick="selectCrop('millet')">
+          <div class="crop-check">✓</div>
+          <div class="crop-icon">🌱</div>
+          <div class="crop-name">Millet</div>
+          <div class="crop-water">💧 Low water</div>
+        </div>
+
+        <div class="crop-card card-hover" data-crop="soybean" onclick="selectCrop('soybean')">
+          <div class="crop-check">✓</div>
+          <div class="crop-icon">🫘</div>
+          <div class="crop-name">Soybean</div>
+          <div class="crop-water">💧💧 Medium water</div>
+        </div>
+
+        <div class="crop-card card-hover" data-crop="corn" onclick="selectCrop('corn')">
+          <div class="crop-check">✓</div>
+          <div class="crop-icon">🌽</div>
+          <div class="crop-name">Corn</div>
+          <div class="crop-water">💧💧💧 High water</div>
+        </div>
+
+        <div class="crop-card card-hover" data-crop="vegetables" onclick="selectCrop('vegetables')">
+          <div class="crop-check">✓</div>
+          <div class="crop-icon">🥬</div>
+          <div class="crop-name">Vegetables</div>
+          <div class="crop-water">💧💧 Medium water</div>
+        </div>
+      </div>
+
+      <div class="continue-btn-container">
+        <button class="btn-primary btn-ripple" style="width: 100%;" onclick="navigateTo('upload')">
+          <span data-i18n="continue">Continue</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════
+         SCREEN 4 — SOIL IMAGE UPLOAD
+         ═══════════════════════════════════════════ -->
+    <section id="upload-screen" class="screen">
+      <div class="progress-stepper">
+        <div class="progress-step completed"></div>
+        <div class="progress-step completed"></div>
+        <div class="progress-step active"></div>
+        <div class="progress-step"></div>
+      </div>
+
+      <button class="back-btn" onclick="goBack()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        <span data-i18n="back">Back</span>
+      </button>
+
+      <div class="screen-header">
+        <h2 class="screen-title" data-i18n="uploadTitle">Analyze Your Soil</h2>
+        <p class="screen-subtitle" data-i18n="uploadSub">Take a photo of your soil to check moisture</p>
+      </div>
+
+      <!-- Hidden file input -->
+      <input type="file" id="soil-file-input" accept="image/*" capture="environment" style="display:none;" onchange="handleFileSelect(event)">
+
+      <!-- Upload Zone -->
+      <div id="upload-zone" class="upload-zone" onclick="triggerFileInput()">
+        <div id="upload-default-content" style="display: flex; flex-direction: column; align-items: center;">
+          <div class="upload-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+          </div>
+          <p class="upload-text" data-i18n="uploadText">Tap to upload soil photo</p>
+          <p class="upload-hint" data-i18n="uploadHint">or drag and drop an image here</p>
+        </div>
+
+        <div id="upload-preview" class="upload-preview" style="display: none;">
+          <img src="" alt="Soil image preview" id="preview-img">
+          <div class="scan-overlay" id="scan-overlay" style="display: none;">
+            <div class="scan-line"></div>
+            <span class="scan-text">
+              <div class="spinner" style="width:22px;height:22px;border-width:2px;"></div>
+              <span data-i18n="analyzing">Analyzing soil...</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Take Photo Button -->
+      <div style="padding: 0 var(--sp-6); margin-top: var(--sp-3);">
+        <button class="btn-secondary btn-ripple" style="width: 100%;" onclick="triggerFileInput()">
+          <span data-i18n="takePhoto">📸 Take Photo</span>
+        </button>
+      </div>
+
+      <!-- Location -->
+      <div class="location-section">
+        <label class="location-label" data-i18n="locationLabel">Your Location (for weather)</label>
+        <div class="location-input-group">
+          <input type="text" id="location-input" class="location-input"
+                 data-i18n-placeholder="locationPlaceholder"
+                 placeholder="Enter city name...">
+          <button class="gps-btn" id="gps-btn" onclick="detectGPS()" title="Auto-detect location">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Analyze Button -->
+      <div class="analyze-btn-container">
+        <button class="btn-primary btn-ripple" id="analyze-btn" style="width: 100%;" onclick="runAnalysis()">
+          <span data-i18n="analyzeBtn">Analyze & Get Advice</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════
+         SCREEN 5 — RESULTS DASHBOARD
+         ═══════════════════════════════════════════ -->
+    <section id="results-screen" class="screen">
+      <div class="progress-stepper">
+        <div class="progress-step completed"></div>
+        <div class="progress-step completed"></div>
+        <div class="progress-step completed"></div>
+        <div class="progress-step active"></div>
+      </div>
+
+      <div class="results-header">
+        <h2 class="screen-title" data-i18n="resultsTitle">Your Irrigation Advice</h2>
+        <div id="decision-badge" class="decision-badge no-irrigate pulse-ring">
+          <span class="badge-icon">✅</span>
+          <span>No Irrigation Needed</span>
+        </div>
+      </div>
+
+      <!-- Result Cards -->
+      <div class="result-cards stagger-children">
+
+        <!-- Soil Card -->
+        <div class="result-card">
+          <div class="result-card-header">
+            <div class="result-card-icon soil">🌱</div>
+            <div class="result-card-title" id="soil-card-title">Soil Condition</div>
+          </div>
+          <div class="soil-status">
+            <span id="soil-condition" class="soil-condition dry">Dry</span>
+            <span id="soil-confidence" class="soil-confidence">Confidence: 78%</span>
+          </div>
+          <div class="moisture-meter">
+            <div class="moisture-meter-fill" id="moisture-fill" style="--fill-width: 30%;"></div>
+          </div>
+          <div class="moisture-labels">
+            <span>🏜️ Dry</span>
+            <span>💧 Moist</span>
+          </div>
+        </div>
+
+        <!-- Weather Card -->
+        <div class="result-card">
+          <div class="result-card-header">
+            <div class="result-card-icon weather">☁️</div>
+            <div class="result-card-title" id="weather-card-title">Weather Data</div>
+          </div>
+          <div class="weather-details">
+            <div class="weather-detail-item">
+              <span class="weather-detail-label" id="label-temp">Temperature</span>
+              <span class="weather-detail-value" id="weather-temp">32°C</span>
+            </div>
+            <div class="weather-detail-item">
+              <span class="weather-detail-label" id="label-humidity">Humidity</span>
+              <span class="weather-detail-value" id="weather-humidity">45%</span>
+            </div>
+            <div class="weather-detail-item">
+              <span class="weather-detail-label" id="label-rain">Rain Chance</span>
+              <span class="weather-detail-value" id="weather-rain">10%</span>
+            </div>
+            <div class="weather-detail-item">
+              <span class="weather-detail-label" id="label-wind">Wind</span>
+              <span class="weather-detail-value" id="weather-wind">12.6 km/h</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reasoning -->
+      <div class="decision-reasoning">
+        <div class="reasoning-title" id="reasoning-title">Why this advice?</div>
+        <p class="reasoning-text" id="reasoning-text"></p>
+      </div>
+
+      <!-- Actions -->
+      <div class="result-actions">
+        <button class="btn-primary btn-ripple" onclick="resetAndRestart()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          <span data-i18n="checkAgain">Check Again</span>
+        </button>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Scripts (order matters) -->
+  <script src="js/i18n.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/weather.js"></script>
+  <script src="js/soil-analyzer.js"></script>
+  <script src="js/decision-engine.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
